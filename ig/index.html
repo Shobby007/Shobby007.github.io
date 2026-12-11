@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Instagram sign-in · Shobby's Studio</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<h1>Instagram sign-in</h1>
+<p id="msg" class="mute">Handing the sign-in back to the Studio on this computer…</p>
+<script>
+// Instagram sends the one-time code here; the Studio's sign-in tool waits on this computer (localhost).
+// Nothing is stored or sent anywhere else. state = "<port>.<nonce>", set by Build/instagram.py login.
+(function () {
+  var q = new URLSearchParams(location.search), state = q.get('state') || '', port = state.split('.')[0];
+  if (/^\d{2,5}$/.test(port) && (q.get('code') || q.get('error'))) {
+    location.replace('http://localhost:' + port + '/' + location.search);
+  } else {
+    document.getElementById('msg').textContent = 'Nothing to hand back. Start the sign-in from the Studio again.';
+  }
+})();
+</script>
+</main></body></html>
